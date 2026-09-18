@@ -16,6 +16,9 @@ renv/staging/
 # Claude Code local session settings
 .claude/
 
+# GADM's raw .rds package cache - redundant with the exported .geojson files
+data/raw/boundaries/gadm_cache/
+
 # Large/raw data (uncomment if you don't want to track raw datasets)
 # data/raw/*
 # !data/raw/.gitkeep
