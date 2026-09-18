@@ -1,0 +1,21 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# renv
+renv/library/
+renv/local/
+renv/staging/
+
+# OS
+.DS_Store
+
+# Claude Code local session settings
+.claude/
+
+# Large/raw data (uncomment if you don't want to track raw datasets)
+# data/raw/*
+# !data/raw/.gitkeep
