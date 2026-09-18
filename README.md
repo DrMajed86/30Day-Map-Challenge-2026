@@ -34,7 +34,12 @@ _To be announced October 1, 2026._
 ## Saudi Arabia reference data
 
 Pre-fetched ahead of the challenge, focused on Riyadh, Jeddah, Mecca, and Madinah.
-Run `source("scripts/00_get_saudi_data.R")` to (re)download — it skips files that already exist.
+Run the scripts below to (re)download — both skip files that already exist.
+
+```r
+source("scripts/00_get_saudi_data.R")           # boundaries, city points, roads/water/admin
+source("scripts/01_get_buildings_elevation.R")  # building footprints + elevation rasters
+```
 
 | File | Source | Contents |
 |---|---|---|
@@ -47,10 +52,14 @@ Run `source("scripts/00_get_saudi_data.R")` to (re)download — it skips files t
 | `data/raw/osm/<city>/<city>_major_roads.geojson` | OpenStreetMap | Motorway/trunk/primary/secondary roads |
 | `data/raw/osm/<city>/<city>_water.geojson` | OpenStreetMap | Water polygons |
 | `data/raw/osm/<city>/<city>_boundary.geojson` | OpenStreetMap | City/district admin boundaries |
+| `data/raw/osm/<city>/<city>_buildings.geojson` | OpenStreetMap | Building footprints |
+| `data/raw/elevation/<city>_elevation.tif` | AWS Terrain Tiles (via `elevatr`) | Elevation raster, ~30m resolution |
+
+All four cities use the same fixed bounding box centered on their point (±0.16°, ~35km × 35km)
+so file sizes and raster extents stay comparable across cities — Nominatim's own geocoded
+bbox for "Mecca" resolves to the whole Makkah province (~110km wide) rather than the city,
+which is why the fetch scripts use a fixed box instead of `osmdata::getbb()`.
 
 OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
-Note: the script points `osmdata` at the `overpass.openstreetmap.fr` mirror — the default
+Note: the scripts point `osmdata` at the `overpass.openstreetmap.fr` mirror — the default
 `overpass-api.de` endpoint was unreachable in the environment this was built in.
-
-Not fetched yet (available on request): full building footprints and SRTM elevation
-rasters per city — larger downloads, useful for Buildings/Topography/Elevation-themed days.
