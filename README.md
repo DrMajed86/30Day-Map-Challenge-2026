@@ -27,6 +27,11 @@ Once the 2026 themes are announced, edit the `THEMES` vector in `scripts/setup_c
 and rename `scripts/day_NN.R` files to match (e.g. `day_01_points.R`), or just update the
 titles inside each script.
 
+## 2025 practice run
+
+[`2025-Challenge/`](2025-Challenge/) holds a full set of 30 Saudi-focused maps built from last year's official
+themes as a rehearsal for 2026. Its scripts reuse this folder's `data/raw/` (see its README).
+
 ## Daily themes
 
 _To be announced October 1, 2026._
