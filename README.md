@@ -37,6 +37,12 @@ LC_ALL=en_US.UTF-8 Rscript scripts/day_18_null.R                # or a single da
 If you see broken characters or `<d8><a7>` in names, R started in the "C" locale — the `LC_ALL`
 prefix (or `Sys.setlocale()` inside `utils.R`) fixes it.
 
+## 2026 scientific edition (new approach)
+
+[`2026-Scientific/`](2026-Scientific/) is a second, separate 2026 series: globally varied, science-first
+maps planned from a master prompt. It does not touch anything in this folder. Start with
+[`2026-Scientific/docs/00_overall_plan.md`](2026-Scientific/docs/00_overall_plan.md).
+
 ## 2025 practice run
 
 [`2025-Challenge/`](2025-Challenge/) holds a full set of 30 Saudi-focused maps built from 2025's

@@ -1,0 +1,10 @@
+# Data are reproducible from the scripts (see docs/data_log.csv) - keep the folder
+# skeleton in git, not the files.
+data/raw/**
+data/processed/**
+!data/**/
+!data/**/.gitkeep
+
+# Local scratch
+.DS_Store
+*.Rhistory
