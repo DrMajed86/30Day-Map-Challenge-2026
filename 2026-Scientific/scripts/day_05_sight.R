@@ -288,7 +288,7 @@ combined <- (p_map / p_key / p_bar) + plot_layout(heights = c(8, 0.9, 0.9)) +
       plot.subtitle = element_text(family = FONT, size = 9.5, colour = alpha(INK, 0.82), lineheight = 1.15, margin = margin(b = 8)),
       plot.caption  = element_text(family = FONT, size = 6.2, colour = alpha(INK, 0.65), hjust = 0, lineheight = 1.25),
       plot.margin   = margin(18, 14, 12, 14)))
-
+combined
 # ==============================================================================
 # 10. EXPORT
 # ==============================================================================

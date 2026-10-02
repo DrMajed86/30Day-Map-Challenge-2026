@@ -9,7 +9,7 @@
 - **Observation period:** 3DEP compilation (tiles dated 2019); OSM extract of the day of download
 - **CRS:** UTM zone 12N (EPSG:32612)
 - **Spatial resolution:** 10 m source resampled to 20 m
-- **Software:** R version 4.6.1 (2026-06-24)
+- **Software:** R version 4.5.2 (2025-10-31)
 - **Main packages:** terra, sf, dplyr, ggplot2, patchwork, httr, jsonlite, ragg
 - **Output dimensions:** 8 x 10 in @ 300 dpi
 - **Limitations:** Bare-earth DEM: vegetation, buildings and atmospheric haze ignored; OSM viewpoints are incomplete and some positions are approximate (observers are placed on the highest ground within 40 m); canyon interior is a relief-based definition (300 m below the highest ground within 5 km); visibility is binary line of sight, not perceived quality of view; sight lines capped at 20 km (an assumed visual reach); resampling to 20 m can close or open narrow slots.
