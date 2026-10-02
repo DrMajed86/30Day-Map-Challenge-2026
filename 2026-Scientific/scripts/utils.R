@@ -83,6 +83,14 @@ laea_at <- function(lon, lat) sprintf("+proj=laea +lat_0=%f +lon_0=%f +datum=WGS
 aea_for <- function(lon0, lat0, lat1, lat2)
   sprintf("+proj=aea +lat_0=%f +lon_0=%f +lat_1=%f +lat_2=%f +datum=WGS84 +units=m +no_defs", lat0, lon0, lat1, lat2)
 
+# A lon/lat rectangle with many vertices along each edge, so it curves correctly when
+# projected (st_segmentize needs lwgeom, which is not installed). Returns an sfc in EPSG:4326.
+lonlat_box <- function(xmin, xmax, ymin, ymax, n = 80) {
+  x <- c(seq(xmin, xmax, length.out = n), rep(xmax, n), seq(xmax, xmin, length.out = n), rep(xmin, n))
+  y <- c(rep(ymin, n), seq(ymin, ymax, length.out = n), rep(ymax, n), seq(ymax, ymin, length.out = n))
+  st_sfc(st_polygon(list(cbind(c(x, x[1]), c(y, y[1])))), crs = 4326)
+}
+
 # ==============================================================================
 # TYPOGRAPHY AND PALETTES
 # ==============================================================================

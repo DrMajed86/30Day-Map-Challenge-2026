@@ -8,3 +8,5 @@ data/processed/**
 # Local scratch
 .DS_Store
 *.Rhistory
+*.pdf
+Rplots.pdf
