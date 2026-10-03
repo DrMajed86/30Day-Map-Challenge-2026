@@ -2,7 +2,7 @@
 
 - **Map title:** Harrat Rahat in Relief
 - **Study area:** Harrat Rahat, western Saudi Arabia: 210 x 165 km DEM window (about 38.5-40.5 E, 23.2-24.6 N) and an 80 x 80 km render window east of Madinah
-- **Scientific question:** How does the relief of the Harrat Rahat volcanic field preserve its young cones, and are the cone-like hills aligned?
+- **Scientific question:** How does the relief of the Harrat Rahat volcanic field show its cone-like hills, and are they aligned?
 - **Main dataset:** Copernicus DEM GLO-30 (ESA / Airbus), AWS Open Data, six tiles streamed with GDAL
 - **Secondary datasets:** none (the Day 3 geological map is 1:10 million and too coarse for flows)
 - **Analysis date:** 2026-10-03

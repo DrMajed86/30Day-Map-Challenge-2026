@@ -210,7 +210,7 @@ save_insta((p_3d_sq / p_plan) + plot_layout(heights = c(1, 1.5)), DAY, THEME, bg
 write_metadata(
   day = DAY, theme = THEME, title = "Harrat Rahat in Relief",
   area = "Harrat Rahat, western Saudi Arabia: 210 x 165 km DEM window (about 38.5-40.5 E, 23.2-24.6 N) and an 80 x 80 km render window east of Madinah",
-  question = "How does the relief of the Harrat Rahat volcanic field preserve its young cones, and are the cone-like hills aligned?",
+  question = "How does the relief of the Harrat Rahat volcanic field show its cone-like hills, and are they aligned?",
   main_data = "Copernicus DEM GLO-30 (ESA / Airbus), AWS Open Data, six tiles streamed with GDAL",
   secondary = "none (the Day 3 geological map is 1:10 million and too coarse for flows)",
   period = "DEM acquired 2011-2015",

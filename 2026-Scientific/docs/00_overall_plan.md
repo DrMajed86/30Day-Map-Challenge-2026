@@ -1,6 +1,6 @@
 # 2026 Scientific Edition: Overall Plan
 
-Status: **proposal for review. No map code has been written.** Days 01-30 follow the official 2026 themes.
+Status: **this is the original plan; all 30 maps have since been built, and some data sources and concepts changed along the way (see `../STATUS.md` for what was built and why).** Days 01-30 follow the official 2026 themes.
 Each day's three scored candidates and full detail are in `01_proposals_days_01-10.md`, `02_proposals_days_11-20.md` and `03_proposals_days_21-30.md`.
 
 ## 1. The 30-day table

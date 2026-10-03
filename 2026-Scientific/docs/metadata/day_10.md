@@ -5,7 +5,7 @@
 - **Scientific question:** How fast has the Mediterranean's summer (July-September) sea surface warmed since 1982, and where is it warming fastest?
 - **Main dataset:** NOAA Optimum Interpolation SST v2.1, daily 0.25 degree (NOAA PSL THREDDS); Huang et al. 2021, doi:10.1175/JCLI-D-20-0166.1
 - **Secondary datasets:** Natural Earth 1:10m countries (land)
-- **Analysis date:** 2026-10-02
+- **Analysis date:** 2026-10-04
 - **Observation period:** July-September, 1982-2025 (44 summers)
 - **CRS:** Lambert conformal conic, standard parallels 33N and 43N, centred 38N 15E
 - **Spatial resolution:** 0.25 degree (about 25 km)

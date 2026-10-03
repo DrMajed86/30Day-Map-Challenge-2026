@@ -71,12 +71,22 @@ stopifnot(file.exists(ne_cty))
 # ==============================================================================
 # 05. CLEAN DATA
 # ==============================================================================
+# Older GDAL builds (the one bundled with terra under the R 4.5 framework install, GDAL 3.8) misread these NetCDF files: they take the
+# grid extent from the lon/lat "actual_range" attribute (the whole globe) instead of the subset's own axes. Nothing fails; the 173 x 65
+# cells are simply stretched over 0-360 E and 91 S-91 N, so only a few cells land on the map. Read the axis variables and set the extent.
+oisst_extent <- function(f) {
+  ax <- function(v) suppressWarnings(values(rast(sprintf("NETCDF:\"%s\":%s", normalizePath(f), v)), mat = FALSE))
+  lon <- ax("lon"); lat <- ax("lat"); lon <- ifelse(lon > 180, lon - 360, lon)
+  dx <- median(diff(lon)); dy <- median(abs(diff(lat)))
+  c(min(lon) - dx / 2, max(lon) + dx / 2, min(lat) - dy / 2, max(lat) + dy / 2)
+}
 summer_mean <- function(y) {
-  r <- rast(f_year(y))
+  r <- rast(f_year(y)); ext(r) <- oisst_extent(f_year(y)); crs(r) <- "EPSG:4326"
   n <- sum(!is.na(r)); m <- mean(r, na.rm = TRUE)
   ifel(n >= MIN_DAYS, m, NA)
 }
 stk <- rast(lapply(YEARS, summer_mean)); names(stk) <- YEARS
+stopifnot("grid extent does not match the requested window" = all(abs(as.vector(ext(stk)) - c(WIN["west"], WIN["east"], WIN["south"], WIN["north"])) < 0.5))
 
 # Keep the Mediterranean proper. OISST's window also holds the Black Sea (east of ~27.4E, north of 41N)
 # the Atlantic west of Gibraltar (west of ~5.4W) and the Bay of Biscay (north of 43N, west of 3E);
@@ -262,7 +272,7 @@ combined <- (p_map / mid / p_trail / p_prov) + plot_layout(heights = c(3.4, 1.55
     subtitle = paste(strwrap(subtitle, 104), collapse = "\n"),
     caption  = paste0("#30DayMapChallenge 2026  |  Day ", DAY, ": ", THEME,
                       "\nData: NOAA Optimum Interpolation SST v2.1 daily, 0.25° (NOAA Physical Sciences Laboratory); land: Natural Earth.",
-                      "\nTrend = Theil–Sen slope of each cell's July–September mean (the few cells failing the Mann–Kendall test at FDR 5% are faded). Colour scale spans the 1st–99.5th percentile of cell trends;\ncells outside take the end colours. Annual means are serially correlated, so the tests are optimistic. Black Sea, Atlantic and Bay of Biscay cells removed, and the area boxes drawn, by approximate longitude/latitude rules.",
+                      "\nTrend = Theil–Sen slope of each cell's July–September mean (the few cells failing the Mann–Kendall test at FDR 5% are faded). Colour scale spans the 1st–99.5th percentile of cell trends;\ncells outside take the end colours. Annual means are serially correlated, so the tests are optimistic.\nBlack Sea, Atlantic and Bay of Biscay cells removed, and the area boxes drawn, by approximate longitude/latitude rules.",
                       "\nMap and analysis: ", AUTHOR, "   |   Projection: Lambert conformal conic fitted to the Mediterranean"),
     theme = theme(
       plot.background = element_rect(fill = PAPER, colour = NA),
