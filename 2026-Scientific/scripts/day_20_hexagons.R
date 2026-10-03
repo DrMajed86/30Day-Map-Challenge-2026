@@ -273,6 +273,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "hexagons", width = 8, height = 10, bg = CHAR)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map | (p_leg / plot_spacer() + plot_layout(heights = c(1.5, 1)))) + plot_layout(widths = c(2.25, 1)), DAY, THEME, bg = CHAR, fg = "#f2f2ee", work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "A Honeycomb of Embers",
   area = "California",

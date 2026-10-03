@@ -388,6 +388,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "utopia", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(6.1, 0.9)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Five Squares for the Kingdom",
   area = "Saudi Arabia (national)",

@@ -298,6 +298,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "urban_rural", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(6, 0.45)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Riyadh by Day: Not a Heat Island",
   area = sprintf("Riyadh and a %d km radius of desert (centre %.4fE, %.4fN)", RADIUS_KM, CENTRE_LL["lon"], CENTRE_LL["lat"]),

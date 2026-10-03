@@ -414,13 +414,34 @@ combined
 # ==============================================================================
 # 10. EXPORT: paper image first, then the chart on top
 # ==============================================================================
-out <- file.path("outputs", sprintf("day_%02d_%s.png", DAY, "vintage"))
-ragg::agg_png(out, width = 8, height = 10, units = "in", res = 300, background = PAPER)
-grid::grid.newpage()
-grid::grid.raster(paper_img(), width = grid::unit(1, "npc"), height = grid::unit(1, "npc"), interpolate = TRUE)
-print(combined, newpage = FALSE)
+if (!nzchar(Sys.getenv("INSTA_ONLY"))) {
+  out <- file.path("outputs", sprintf("day_%02d_%s.png", DAY, "vintage"))
+  ragg::agg_png(out, width = 8, height = 10, units = "in", res = 300, background = PAPER)
+  grid::grid.newpage()
+  grid::grid.raster(paper_img(), width = grid::unit(1, "npc"), height = grid::unit(1, "npc"), interpolate = TRUE)
+  print(combined, newpage = FALSE)
+  invisible(dev.off())
+  message("Saved: ", out)
+}
+
+# Instagram square (1080 x 1080 px): the chart and a title only; captions are in outputs/Instagram_captions.docx
+# The chart is drawn at about its 8 x 10 in size on a transparent page, then fitted under the title on the paper image.
+tmp_c <- tempfile(fileext = ".png")
+ragg::agg_png(tmp_c, width = 5.3, height = 7.9, units = "in", res = 300, background = "transparent")
+print(p_chart)
 invisible(dev.off())
-message("Saved: ", out)
+chart <- png::readPNG(tmp_c)
+al <- chart[, , 4] > 0.02; rr <- range(which(rowSums(al) > 0)); cc <- range(which(colSums(al) > 0)); chart <- chart[rr[1]:rr[2], cc[1]:cc[2], , drop = FALSE]
+PXI <- 1080; MG <- 36; TOP <- MG + 26 * 150 / 72 + 22
+scI <- min((PXI - 2 * MG) / dim(chart)[2], (PXI - MG - TOP) / dim(chart)[1])
+out_i <- file.path("outputs", paste0(insta_name(DAY, THEME), ".png"))
+ragg::agg_png(out_i, width = PXI, height = PXI, res = 150, background = PAPER)
+grid::grid.newpage()
+grid::grid.raster(paper_img(1200, 1200), width = grid::unit(1, "npc"), height = grid::unit(1, "npc"), interpolate = TRUE)
+grid::grid.text(insta_title(DAY, THEME), x = 0.5, y = grid::unit(1 - MG / PXI, "npc"), just = c("center", "top"), gp = grid::gpar(fontfamily = SERIF, fontface = "bold", fontsize = 26, col = INK))
+grid::grid.raster(chart, x = 0.5, y = grid::unit(1 - (TOP + (PXI - MG - TOP) / 2) / PXI, "npc"), width = grid::unit(dim(chart)[2] * scI / PXI, "npc"), height = grid::unit(dim(chart)[1] * scI / PXI, "npc"), interpolate = TRUE)
+invisible(dev.off())
+message("Saved: ", out_i)
 
 write_metadata(
   day = DAY, theme = THEME, title = "A Chart of the Red Sea",

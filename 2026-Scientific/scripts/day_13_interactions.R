@@ -341,6 +341,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "interactions", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(5, 0.55)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "From Field to Bloom: The Maumee and Lake Erie",
   area = "Maumee River watershed (HUC8 04100003-04100009) and western Lake Erie",

@@ -160,6 +160,9 @@ combined
 # 10. EXPORT
 # ==============================================================================
 save_map(combined, DAY, "10_minute_map", width = 8, height = 10, bg = PAPER)
+
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map | (p_key / plot_spacer() + plot_layout(heights = c(1.2, 3)))) + plot_layout(widths = c(2.1, 1)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
 write_metadata(
   day = DAY, theme = THEME, title = "A Thread of Blue, a String of Cities",
   area = "Nile basin (22-42E, 3S-33N)", question = "What share of the populated places in Egypt and Sudan lie within a few kilometres of the Nile?",

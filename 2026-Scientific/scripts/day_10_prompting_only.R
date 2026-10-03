@@ -277,6 +277,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "prompting_only", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(p_map + theme(legend.position.inside = c(0.3, 0.13)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7)
+
 write_metadata(
   day = DAY, theme = THEME, title = "A Warming Mediterranean, Documented",
   area = "Mediterranean Sea (6W-37E, 30-46N; Black Sea, Atlantic and Bay of Biscay cells removed by an approximate rule)",

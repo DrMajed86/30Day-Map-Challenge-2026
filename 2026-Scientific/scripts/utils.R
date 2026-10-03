@@ -169,6 +169,7 @@ day_labs <- function(day, theme, title, subtitle = NULL, source = NULL, wrap = 8
 # ==============================================================================
 
 save_map <- function(plot, day, slug, width = 8, height = 10, dpi = 300, bg = PAL$paper) {
+  if (nzchar(Sys.getenv("INSTA_ONLY"))) return(invisible(NULL))     # INSTA_ONLY=1 re-runs a script for the Instagram square only
   dir.create("outputs", showWarnings = FALSE)
   path <- file.path("outputs", sprintf("day_%02d_%s.png", day, slug))
   ggsave(path, plot, width = width, height = height, dpi = dpi, device = ragg::agg_png, bg = bg)
@@ -180,6 +181,7 @@ save_map <- function(plot, day, slug, width = 8, height = 10, dpi = 300, bg = PA
 write_metadata <- function(day, theme, title, area, question, main_data, secondary = "-",
                            period = "-", crs = "-", resolution = "-", packages = "-",
                            size = "8 x 10 in @ 300 dpi", limitations = "-") {
+  if (nzchar(Sys.getenv("INSTA_ONLY"))) return(invisible(NULL))
   dir.create(file.path("docs", "metadata"), recursive = TRUE, showWarnings = FALSE)
   txt <- c(
     sprintf("# Day %02d: %s", day, theme), "",
@@ -198,6 +200,46 @@ write_metadata <- function(day, theme, title, area, question, main_data, seconda
     sprintf("- **Limitations:** %s", limitations)
   )
   writeLines(txt, file.path("docs", "metadata", sprintf("day_%02d.md", day)))
+}
+
+# ==============================================================================
+# INSTAGRAM SQUARE: 1080 x 1080 px (1:1), the map and a title, nothing else
+# The sources, numbers and story go in outputs/Instagram_captions.docx instead.
+# Saved as outputs/Insta-Day01-Points.png. Re-run only this part of a script with:  INSTA_ONLY=1 Rscript scripts/day_XX_name.R
+# ==============================================================================
+insta_title <- function(day, theme) sprintf("Day %02d - %s", day, theme)
+insta_name  <- function(day, theme) sprintf("Insta-Day%02d-%s", day, gsub("^_+|_+$", "", gsub("[^A-Za-z0-9]+", "_", gsub("&", "and", theme))))
+save_insta <- function(plot, day, theme, bg = PAL$paper, fg = PAL$ink, trim = TRUE, title_size = 25, title_font = FONT, margin = 36, px = 1080, dpi = 150, work = 5.6, wdpi = 360) {
+  dir.create("outputs", showWarnings = FALSE)
+  # 1. draw the map on a work x work inch canvas (5.6 in at 360 dpi, so type ends up about 1.25 times its 8 x 10 size), without any title
+  pl  <- if (inherits(plot, "patchwork")) (plot & ggplot2::theme(plot.background = ggplot2::element_rect(fill = bg, colour = NA))) + patchwork::plot_annotation(theme = ggplot2::theme(plot.background = ggplot2::element_rect(fill = bg, colour = NA))) else plot + ggplot2::labs(title = NULL, subtitle = NULL, caption = NULL)
+  tmp <- tempfile(fileext = ".png")
+  ggplot2::ggsave(tmp, pl, width = work, height = work, dpi = wdpi, device = ragg::agg_png, bg = bg)
+  img <- png::readPNG(tmp)[, , 1:3, drop = FALSE]
+  ref <- img[1, 1, ]
+  # 2. cut away the empty margin around the map (pixels that differ from the corner colour)
+  if (trim) {
+    d <- (abs(img[, , 1] - ref[1]) + abs(img[, , 2] - ref[2]) + abs(img[, , 3] - ref[3])) > 0.06
+    rr <- which(rowSums(d) > 2); cc <- which(colSums(d) > 2); pad <- 10
+    r0 <- max(1, min(rr) - pad); r1 <- min(nrow(d), max(rr) + pad); c0 <- max(1, min(cc) - pad); c1 <- min(ncol(d), max(cc) + pad)
+    img <- img[r0:r1, c0:c1, , drop = FALSE]
+  }
+  ih <- dim(img)[1]; iw <- dim(img)[2]
+  # 3. a square canvas: title at the top left, the map fitted and centred beneath it
+  top <- margin + title_size * dpi / 72 + 18                      # first pixel row below the title
+  aw <- px - 2 * margin; ah <- px - margin - top
+  sc <- min(aw / iw, ah / ih); w <- iw * sc; h <- ih * sc
+  cx <- margin + aw / 2; cy <- top + ah / 2
+  path <- file.path("outputs", paste0(insta_name(day, theme), ".png"))
+  ragg::agg_png(path, width = px, height = px, res = dpi, background = grDevices::rgb(ref[1], ref[2], ref[3]))
+  grid::grid.newpage()
+  grid::grid.rect(gp = grid::gpar(fill = grDevices::rgb(ref[1], ref[2], ref[3]), col = NA))
+  grid::grid.text(insta_title(day, theme), x = grid::unit(margin / px, "npc"), y = grid::unit(1 - margin / px, "npc"), just = c("left", "top"),
+                  gp = grid::gpar(fontfamily = title_font, fontface = "bold", fontsize = title_size, col = fg))
+  grid::grid.raster(img, x = grid::unit(cx / px, "npc"), y = grid::unit(1 - cy / px, "npc"), width = grid::unit(w / px, "npc"), height = grid::unit(h / px, "npc"), interpolate = TRUE)
+  invisible(grDevices::dev.off())
+  message("Saved: ", path)
+  invisible(path)
 }
 
 # ==============================================================================

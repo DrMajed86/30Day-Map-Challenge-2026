@@ -329,6 +329,9 @@ combined
 # ==============================================================================
 save_map(combined, DAY, "clusters", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map | (p_key / plot_spacer() + plot_layout(heights = c(1, 1.9)))) + plot_layout(widths = c(2.8, 1)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Where the Heat Gathers",
   area = "Toronto-Hamilton, Lake Ontario shoreline (80.15-79.10W, 43.15-43.95N)",

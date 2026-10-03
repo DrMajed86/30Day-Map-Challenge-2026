@@ -261,6 +261,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "light_and_dark", width = 8, height = 10, bg = NIGHT)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map | (p_leg / plot_spacer() + plot_layout(heights = c(1.55, 3.4)))) + plot_layout(widths = c(2.25, 1)), DAY, THEME, bg = NIGHT, fg = "#f2f2ee", work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Dark From Orbit",
   area = "Africa (continental, plus Madagascar)",

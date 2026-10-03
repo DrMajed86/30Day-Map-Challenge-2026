@@ -294,6 +294,9 @@ combined
 # ==============================================================================
 save_map(combined, DAY, "polygons", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map | (p_key / plot_spacer() + plot_layout(heights = c(1.15, 1.6)))) + plot_layout(widths = c(2.5, 1)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "One Shield, Split by a Sea",
   area = "Red Sea region: Nile valley to western Arabia, Eritrea/Ethiopia to Sinai (31.5-45E, 10.5-27N)",

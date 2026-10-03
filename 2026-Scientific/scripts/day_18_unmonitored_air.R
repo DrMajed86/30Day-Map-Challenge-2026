@@ -266,6 +266,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "unmonitored_air", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(3.1, 0.42)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "The Air Nobody Measures",
   area = "Global, 60S-70N",

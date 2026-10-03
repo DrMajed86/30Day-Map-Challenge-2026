@@ -202,6 +202,9 @@ combined
 # ==============================================================================
 save_map(combined, DAY, "lines", width = 8, height = 10, bg = OCEAN)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(p_map, DAY, THEME, bg = OCEAN, fg = PAL$ink, work = 7)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Where the Atlantic's Storms Become Giants",
   area = "North Atlantic basin, Gulf of Mexico and Caribbean (101W-14W, 7N-49N)",

@@ -280,6 +280,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "power", width = 8, height = 10, bg = NIGHT)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(4.8, 0.5)), DAY, THEME, bg = NIGHT, fg = "#f2f2ee", work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Where Iceland Draws Its Power",
   area = "Iceland (25-12.5W, 63-67N)",

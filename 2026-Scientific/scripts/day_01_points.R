@@ -218,6 +218,9 @@ combined
 # ==============================================================================
 save_map(combined, DAY, "points", width = 8, height = 10, bg = PAL$night)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(p_map, DAY, THEME, bg = PAL$night, fg = "#f2f2ee")
+
 write_metadata(
   day = DAY, theme = THEME, title = "Japan's Hidden Plates, Drawn in Depth",
   area = "Japan and surrounding trenches (125-149E, 26-47N)",

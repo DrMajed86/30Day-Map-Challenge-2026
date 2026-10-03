@@ -280,6 +280,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "inside_out", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(((p_relief | p_moho) / p_sec) + plot_layout(heights = c(1.15, 1)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.2)
+
 write_metadata(
   day = DAY, theme = THEME, title = "The Mountain Under the Mountain",
   area = "Ganges plain to the Kunlun along 86E (24.5-36.5N); map window 72-96E, 20-40N",

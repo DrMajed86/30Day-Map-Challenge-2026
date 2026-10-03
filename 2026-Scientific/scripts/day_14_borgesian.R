@@ -211,6 +211,9 @@ det <- (p_det / p_key) + plot_layout(heights = c(6.4, 0.7)) + plot_annotation(
                 plot.margin = margin(16, 14, 12, 14)))
 save_map(det, DAY, "borgesian_detail", width = 8, height = 10, bg = NIGHT)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_det / p_key) + plot_layout(heights = c(6.4, 0.7)), DAY, THEME, bg = NIGHT, fg = INKL)
+
 # ==============================================================================
 # 10. METADATA
 # ==============================================================================

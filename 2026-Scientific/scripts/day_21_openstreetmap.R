@@ -215,6 +215,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "openstreetmap", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(p_grid, DAY, THEME, bg = PAPER, fg = PAL$ink)
+
 write_metadata(
   day = DAY, theme = THEME, title = "A Compass of Streets",
   area = "12 city centres: Manhattan, Chicago, Toronto, Hamilton, Riyadh, Jeddah, Cairo, Rome, Barcelona, Brasilia, Tokyo, Venice",

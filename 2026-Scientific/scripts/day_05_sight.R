@@ -294,6 +294,9 @@ combined
 # ==============================================================================
 save_map(combined, DAY, "sight", width = 8, height = 10, bg = PAPER)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(8, 0.9)), DAY, THEME, bg = PAPER, fg = PAL$ink, work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "What the Rim Can't See",
   area = "Central Grand Canyon, Arizona, both rims (112.40-111.70W, 35.93-36.40N)",

@@ -213,6 +213,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "sound", width = 8, height = 10, bg = NIGHT)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta(p_map, DAY, THEME, bg = NIGHT, fg = "#f2f2ee")
+
 write_metadata(
   day = DAY, theme = THEME, title = "Ripples Under the Flight Paths",
   area = "Chicago area around O'Hare and Midway (88.60-87.50W, 41.50-42.20N)",

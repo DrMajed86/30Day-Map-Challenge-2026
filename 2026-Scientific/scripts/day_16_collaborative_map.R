@@ -307,6 +307,9 @@ if (interactive()) print(combined)
 # ==============================================================================
 save_map(combined, DAY, "collaborative_map", width = 8, height = 10, bg = NIGHT)
 
+# Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
+save_insta((p_map / p_key) + plot_layout(heights = c(3.5, 0.3)), DAY, THEME, bg = NIGHT, fg = "#f2f2ee", work = 7.6)
+
 write_metadata(
   day = DAY, theme = THEME, title = "Eight Days to Put a City on the Map",
   area = "Port-au-Prince and Leogane, Haiti (72.62-72.15W, 18.38-18.67N)",
