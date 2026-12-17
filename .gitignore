@@ -27,5 +27,6 @@ data/raw/boundaries/gadm_cache/
 2026-Scientific/CONUS_aviation_noise_2022.zip
 data/climate/
 data/population/
-2025-Challenge/data/population/
+# The 2025 practice run is kept locally only, not on GitHub
+2025-Challenge/
 30DayMapChallenge_2026_Claude_Scientific_Cartography_Master_Prompt.md
