@@ -20,7 +20,7 @@ Thirty reproducible, globally varied maps, each tied to a scientific question an
 | Folder | What it is |
 |---|---|
 | [`2026-Scientific/`](./2026-Scientific/) | **The 2026 series** (this is the one being posted in November): scripts, 8 x 10 in maps, Instagram squares, captions, metadata |
-| [`scripts/`](./scripts/), [`outputs/`](./outputs/), [`data/`](./data/) | An earlier, Saudi-focused set of 2026 scripts and workspace; see [`SAUDI_EDITION.md`](SAUDI_EDITION.md) |
+| [`scripts/`](./scripts/), [`data/`](./data/) | An earlier, Saudi-focused set of 2026 scripts and workspace; see [`SAUDI_EDITION.md`](SAUDI_EDITION.md) |
 
 ## Licence
 

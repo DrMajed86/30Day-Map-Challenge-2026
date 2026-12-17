@@ -30,3 +30,6 @@ data/population/
 # The 2025 practice run is kept locally only, not on GitHub
 2025-Challenge/
 30DayMapChallenge_2026_Claude_Scientific_Cartography_Master_Prompt.md
+
+# Rendered maps of the earlier Saudi-focused set stay local only (the 2026 series is in 2026-Scientific/outputs)
+/outputs/
