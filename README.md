@@ -15,13 +15,6 @@ Thirty reproducible, globally varied maps, each tied to a scientific question an
 | [<img src="2026-Scientific/docs/gallery/day_01.jpg" width="250">](2026-Scientific/outputs/day_01_points.png)<br>**Day 01 · Points**<br><sub>Japan's Hidden Plates, Drawn in Depth</sub> | [<img src="2026-Scientific/docs/gallery/day_05.jpg" width="250">](2026-Scientific/outputs/day_05_sight.png)<br>**Day 05 · Sight**<br><sub>What the Rim Can't See</sub> | [<img src="2026-Scientific/docs/gallery/day_10.jpg" width="250">](2026-Scientific/outputs/day_10_prompting_only.png)<br>**Day 10 · Prompting only**<br><sub>A Warming Mediterranean, Documented</sub> |
 | [<img src="2026-Scientific/docs/gallery/day_16.jpg" width="250">](2026-Scientific/outputs/day_16_collaborative_map.png)<br>**Day 16 · Collaborative map**<br><sub>Eight Days to Put a City on the Map</sub> | [<img src="2026-Scientific/docs/gallery/day_24.jpg" width="250">](2026-Scientific/outputs/day_24_network.png)<br>**Day 24 · Network**<br><sub>A River Is a Tree of 380,000 Streams</sub> | [<img src="2026-Scientific/docs/gallery/day_30.jpg" width="250">](2026-Scientific/outputs/day_30_pen_paper.png)<br>**Day 30 · Pen & paper**<br><sub>Hamilton: the escarpment drawn by hand</sub> |
 
-## Other work in this repository
-
-| Folder | What it is |
-|---|---|
-| [`2026-Scientific/`](./2026-Scientific/) | **The 2026 series** (this is the one being posted in November): scripts, 8 x 10 in maps, Instagram squares, captions, metadata |
-| [`scripts/`](./scripts/), [`data/`](./data/) | An earlier, Saudi-focused set of 2026 scripts and workspace; see [`SAUDI_EDITION.md`](SAUDI_EDITION.md) |
-
 ## Licence
 
 Code: MIT (see [`LICENSE`](LICENSE)). Maps are credited on the image; each dataset keeps its own licence (see the data log and metadata in `2026-Scientific/docs/`).

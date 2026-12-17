@@ -141,14 +141,6 @@ Thirty reproducible, globally varied maps, each tied to a scientific question an
 
 {grid(".", 3, teasers)}
 
-## Other work in this repository
-
-| Folder | What it is |
-|---|---|
-| [`{ED}/`](./{ED}/) | **The 2026 series** (this is the one being posted in November): scripts, 8 x 10 in maps, Instagram squares, captions, metadata |
-| [`scripts/`](./scripts/), [`outputs/`](./outputs/), [`data/`](./data/) | An earlier, Saudi-focused set of 2026 scripts and workspace; see [`SAUDI_EDITION.md`](SAUDI_EDITION.md) |
-| [`2025-Challenge/`](./2025-Challenge/) | A practice run on the 2025 themes, all mapped on Saudi Arabia |
-
 ## Licence
 
 Code: MIT (see [`LICENSE`](LICENSE)). Maps are credited on the image; each dataset keeps its own licence (see the data log and metadata in `{ED}/docs/`).
