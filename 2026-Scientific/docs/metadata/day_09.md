@@ -1,15 +1,15 @@
 # Day 09: Urban / rural
 
-- **Map title:** Riyadh by Day: Not a Heat Island
-- **Study area:** Riyadh and a 60 km radius of desert (centre 46.7160E, 24.6389N)
-- **Scientific question:** How do summer daytime land-surface temperature and vegetation change with distance from the centre of Riyadh, and is there a surface urban heat island by day?
+- **Map title:** Toronto by Day: A Heat Island
+- **Study area:** Toronto and a 60 km radius, including the western end of Lake Ontario (centre -79.3839E, 43.6535N)
+- **Scientific question:** How do summer daytime land-surface temperature and vegetation change with distance from the centre of Toronto, and is there a surface urban heat island by day?
 - **Main dataset:** Landsat 8/9 Collection 2 Level-2: lwir11 surface temperature, red and nir08 surface reflectance (NDVI), QA_PIXEL (Microsoft Planetary Computer)
-- **Secondary datasets:** ESA WorldCover 2021 v200 (10 m, dominant class per 120 m cell); Riyadh centre from OpenStreetMap place node
-- **Analysis date:** 2026-10-02
-- **Observation period:** June-August 2021-2024, daytime overpasses (~07:15 UTC, ~10:15 local)
-- **CRS:** UTM zone 38N (EPSG:32638)
-- **Spatial resolution:** 30 m Landsat pixels (thermal ~100 m resampled) aggregated to 120 m analysis cells; 1 km distance bins; 5 degree sectors (72 transects)
+- **Secondary datasets:** ESA WorldCover 2021 v200 (10 m, dominant class per 120 m cell); Toronto centre from the OpenStreetMap place node (Overpass mirror)
+- **Analysis date:** 2026-11-09
+- **Observation period:** June-August 2021-2024, daytime overpasses (median 16:03 UTC = 12:03 EDT)
+- **CRS:** UTM zone 17N (EPSG:32617)
+- **Spatial resolution:** 30 m Landsat pixels (thermal ~100 m resampled) aggregated to 120 m analysis cells; 1 km distance bins; 5 degree sectors (72 transects, 55 reach land at both ends)
 - **Software:** R version 4.5.2 (2025-10-31)
 - **Main packages:** terra, sf, dplyr, ggplot2, patchwork, httr, jsonlite, ragg
 - **Output dimensions:** 8 x 10 in @ 300 dpi
-- **Limitations:** Land-surface (skin) temperature, not air temperature; one mid-morning overpass in summer, so the result describes that hour and says nothing about night-time heat islands, which are usually stronger; median of the clear scenes of four summers (cells need at least 8); the desert ring is not uniform (sand, rock outcrops, irrigated farms, quarries, the airport area) so 'rural' is a mix, and WorldCover class is the dominant 10 m class per cell; scenes from five Landsat frames (path/row 165/42, 165/43, 165/44, 166/42, 166/43; 172 scenes read) are merged cell by cell, so different cells use different dates; bands are read from the COG overview level nearest 120 m (not averaged from 30 m pixels), and QA flags are sampled by nearest neighbour; bare land inside 10 km is a small sample (about 4,100 cells, 60 km2) and may differ in substrate from the open desert; the centre is the OSM node for the old city, while the built-up area extends mainly north; distance is straight-line from one OSM centre point; transects are not independent.
+- **Limitations:** Land-surface (skin) temperature, not air temperature; one midday overpass in summer, so the result describes that hour and says nothing about night-time heat islands, which are usually stronger and may differ in size; median of the clear observations of four summers (cells need at least 8); 98 of the 100 scenes found (scene cloud below 40%) were read, two returned no data (a looser limit than a drier climate needs; cloud, shadow and snow are also masked pixel by pixel), from five Landsat frames (paths 17-19, rows 29-30) merged cell by cell, so different cells use different dates; bands are read from the COG overview level nearest 120 m and QA flags are sampled by nearest neighbour; Lake Ontario (about 39% of the 60 km disc) is drawn but excluded from every statistic, and cells at the shoreline mix land and water, which cools the distance bins nearest the lake; the USGS surface-temperature band is empty (value 0) in every scene for about 8% of the land (24% of the land of the north-east quadrant, 4% of the north-west, none elsewhere; reflectance exists there; cause not investigated), drawn grey, so the north-east is under-sampled in every distance bin and statistic; the 40-60 km 'rural' ring is not purely rural (it includes towns such as Oshawa and about 360 km2 of built-up ground), so land-cover groups are shown beside distance; WorldCover class is the dominant 10 m class per 120 m cell; distance is straight-line from one OSM centre point (downtown); only the 55 of 72 transects that have at least 20 land cells both within 10 km and beyond 40 km enter the transect count, because the southern ones cross the lake; transects are not independent; the contrast mixes land cover and distance, so it shows that the city is warmer, not why beyond what the land-cover bars suggest.

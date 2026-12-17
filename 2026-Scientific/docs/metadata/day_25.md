@@ -5,7 +5,7 @@
 - **Scientific question:** Can the geography of an entire mountain range be read from elevation profiles alone, and how much does a set of 70 lines throw away?
 - **Main dataset:** Copernicus DEM GLO-30 (ESA / Airbus), AWS Open Data bucket copernicus-dem-30m, 36 tiles streamed with GDAL
 - **Secondary datasets:** none
-- **Analysis date:** 2026-10-03
+- **Analysis date:** 2026-11-25
 - **Observation period:** DEM acquired 2011-2015 (TanDEM-X era), as published
 - **CRS:** EPSG:32632 (WGS 84 / UTM zone 32N)
 - **Spatial resolution:** 30 m source cells averaged to 100 m, then 200 m for profiles; 70 profiles sampled every 200 m

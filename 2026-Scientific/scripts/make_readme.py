@@ -17,7 +17,7 @@ SRC = {  # short data credit for each day (full lists are in docs/metadata/day_X
  14: "NYC Open Data building footprints", 15: "CRUST1.0; AWS Terrain Tiles", 16: "OpenStreetMap history (ohsome); WorldPop", 17: "Annual night-time light v2; WorldPop",
  18: "OpenAQ archive; ACAG PM2.5; WorldPop", 19: "EPA TRI 2024; Iowa Mesonet wind; US Census", 20: "CAL FIRE FRAP perimeters; H3", 21: "OpenStreetMap",
  22: "Natural Earth; computed Tissot circles", 23: "WorldClim 2.1; CMIP6 (5 models)", 24: "HydroRIVERS v1.0", 25: "Copernicus DEM GLO-30", 26: "JRC Global Surface Water; Copernicus DEM",
- 27: "Copernicus DEM GLO-30; Macrostrat", 28: "NASA POWER (MERRA-2)", 29: "NOAA/NSIDC Sea Ice Index v4", 30: "Copernicus DEM GLO-30; OpenStreetMap"}
+ 27: "Copernicus DEM GLO-30; Macrostrat", 28: "NASA POWER (MERRA-2)", 29: "NOAA/NSIDC Sea Ice Index v4", 30: "Hand drawing; reference: Copernicus DEM GLO-30, OpenStreetMap"}
 
 def meta(d):
     t = open(f"{ED}/docs/metadata/day_{d:02d}.md", encoding="utf-8").read()
@@ -30,7 +30,7 @@ for d in range(1, 31):
     m = meta(d)
     sq = glob.glob(f"{ED}/outputs/Insta-Day{d:02d}-*.png")[0]
     full = [f for f in glob.glob(f"{ED}/outputs/day_{d:02d}_*.png") if "detail" not in f][0]
-    script = glob.glob(f"{ED}/scripts/day_{d:02d}_*.R")[0]
+    script = [f for f in glob.glob(f"{ED}/scripts/day_{d:02d}_*") if f.endswith((".R", ".py"))][0]
     th = f"{ED}/docs/gallery/day_{d:02d}.jpg"
     if Image:
         im = Image.open(sq).convert("RGB"); im = im.resize((480, 480), Image.LANCZOS); im.save(th, quality=84, optimize=True)
@@ -55,11 +55,11 @@ for r in rows:
     q = r["q"].rstrip("?") + "?"
     table.append(f"| {r['d']:02d} | {r['theme']} | [{r['title']}]({r['full']}) | {q} | {SRC[r['d']]} | [`{os.path.basename(r['script'])}`]({r['script']}) |")
 
-STATUS = "**Status:** all 30 maps are built; this repository is private until the challenge is finished. The challenge runs 1-30 November 2026."
+STATUS = "**Status:** complete. All 30 maps were made for the challenge, which ran 1-30 November 2026."
 
 sci = f"""# 30DayMapChallenge 2026: Scientific Cartography edition
 
-Thirty reproducible maps for the November 2026 [#30DayMapChallenge](https://30daymapchallenge.com/), each answering a real environmental, geological, climatic, ecological or urban question with open data, drawn from places around the world (Japan, the Atlantic, the Red Sea and Arabia, Toronto and Hamilton, the Alps, the Amazon, the Arctic and more) rather than one country. Everything is made in R.
+Thirty reproducible maps for the November 2026 [#30DayMapChallenge](https://30daymapchallenge.com/), each answering a real environmental, geological, climatic, ecological or urban question with open data, drawn from places around the world (Japan, the Atlantic, the Red Sea and Arabia, Toronto and Hamilton, the Alps, the Amazon, the Arctic and more) rather than one country. Days 1-29 are made in R; Day 30 is drawn by hand.
 
 {STATUS}
 
@@ -75,8 +75,9 @@ Thirty reproducible maps for the November 2026 [#30DayMapChallenge](https://30da
 
 * **One question per map**, stated in `docs/metadata/day_XX.md` together with the data, the projection, the resolution and the limitations.
 * **Real data only.** Every download is logged in [`docs/data_log.csv`](docs/data_log.csv) (date, file, URL, note). Nothing is invented, and every limitation is stated on the map or in its metadata.
-* **A footer on every map:** `#30DayMapChallenge 2026 | Day XX: Theme`, the data credit, and `Map and analysis: Majed Turkistani`.
-* **Honest statistics.** Where a result is not significant (for example the Day 27 vent alignment) the map says so; where a threshold is my own choice (for example the Day 30 escarpment face) it is labelled as such.
+* **AI assistance, stated openly.** The R scripts for Days 1-29 were written with Claude (Anthropic's AI assistant) as a coding partner, working from a brief and approved one day at a time by Majed Turkistani. Day 30 is drawn by hand, with no AI in the drawing; the script for it only crops and cleans the photo.
+* **A footer on every computer-made map:** `#30DayMapChallenge 2026 | Day XX: Theme`, the data credit, and `Map and analysis: Majed Turkistani`.
+* **Honest statistics.** Where a result is not significant (for example the Day 27 vent alignment) the map says so; where a threshold is my own choice it is labelled as such.
 * [`STATUS.md`](STATUS.md) records, day by day, what was built, the numbers, the known issues and what changed from the plan in [`docs/00_overall_plan.md`](docs/00_overall_plan.md).
 
 ## Repository layout
@@ -128,9 +129,11 @@ open(f"{ED}/README.md", "w", encoding="utf-8").write(sci)
 teasers = (1, 5, 10, 16, 24, 30)
 root = f"""# #30DayMapChallenge 2026
 
-My participation in the [#30DayMapChallenge](https://30daymapchallenge.com/) 2026, built in R.
+My participation in the [#30DayMapChallenge](https://30daymapchallenge.com/) 2026, built in R, with Day 30 drawn by hand.
 
 {STATUS}
+
+The R code for Days 1-29 was written with Claude (Anthropic's AI assistant) as a coding partner, working from a brief and approved one day at a time; Day 30 is a hand drawing. Details are in [`2026-Scientific/README.md`](2026-Scientific/README.md).
 
 ## The 2026 maps: Scientific Cartography edition  ->  [`{ED}/`](./{ED}/)
 

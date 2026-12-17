@@ -1,8 +1,10 @@
 # #30DayMapChallenge 2026
 
-My participation in the [#30DayMapChallenge](https://30daymapchallenge.com/) 2026, built in R.
+My participation in the [#30DayMapChallenge](https://30daymapchallenge.com/) 2026, built in R, with Day 30 drawn by hand.
 
-**Status:** all 30 maps are built; this repository is private until the challenge is finished. The challenge runs 1-30 November 2026.
+**Status:** complete. All 30 maps were made for the challenge, which ran 1-30 November 2026.
+
+The R code for Days 1-29 was written with Claude (Anthropic's AI assistant) as a coding partner, working from a brief and approved one day at a time; Day 30 is a hand drawing. Details are in [`2026-Scientific/README.md`](2026-Scientific/README.md).
 
 ## The 2026 maps: Scientific Cartography edition  ->  [`2026-Scientific/`](./2026-Scientific/)
 

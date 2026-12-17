@@ -22,7 +22,8 @@ N_RANGE <- c(4890000, 5280000)                  # northing of the southern and n
 E_RANGE <- c(200000, 880000)                    # easting window (m)
 STEP    <- 200                                  # sampling step along each profile (m)
 VE      <- 6                                    # vertical exaggeration
-PAPER <- "#f3eee2"; INK <- "#15110d"
+# dark scheme shared with Day 24: near-black blue ground, pale lines, teal and amber accents
+NIGHT <- PAL$night; WHITE <- "#ffffff"; LINE <- "#d5e7ee"; MUTED <- "#8fa6ba"; TEAL <- "#4fe6e0"; GLOW <- "#7ff5ee"; AMBER <- "#f5c542"
 UTM <- "EPSG:32632"
 
 # ==============================================================================
@@ -123,48 +124,48 @@ feat$y <- base_in[feat$j] + z_in(sapply(seq_len(nrow(feat)), function(k) terra::
 
 sb_x <- 0.05; sb_y <- -0.22
 p_poster <- ggplot() +
-  geom_ribbon(data = rows, aes(x = x, ymin = base, ymax = y, group = order), fill = PAPER, colour = NA) +
-  geom_path(data = rows, aes(x, y, group = order), colour = INK, linewidth = 0.15, lineend = "round") +
-  ggrepel::geom_text_repel(data = pl, aes(x, y, label = lab), nudge_y = 0.32, size = 2.1, family = FONT, fontface = "bold", colour = INK, segment.colour = INK, segment.size = 0.2, min.segment.length = 0,
-                           box.padding = 0.12, point.padding = 0.02, seed = 4, bg.color = PAPER, bg.r = 0.12, max.overlaps = Inf, direction = "both") +
-  geom_point(data = pl, aes(x, y), shape = 21, size = 1.0, fill = PAPER, colour = INK, stroke = 0.4) +
-  ggrepel::geom_text_repel(data = feat, aes(x, y, label = lab), nudge_y = -0.14, size = 2.0, family = FONT, fontface = "italic", colour = alpha(INK, 0.85), segment.colour = alpha(INK, 0.6), segment.size = 0.2,
-                           min.segment.length = 0, seed = 2, bg.color = PAPER, bg.r = 0.12) +
-  annotate("segment", x = sb_x, xend = sb_x + 100 * S_IN, y = sb_y, yend = sb_y, colour = INK, linewidth = 0.4) +
-  annotate("text", x = sb_x, y = sb_y - 0.02, label = "100 km (west-east and north-south)", hjust = 0, vjust = 1, size = 1.9, family = FONT, colour = INK) +
-  annotate("segment", x = sb_x + 2.6, xend = sb_x + 2.6, y = sb_y, yend = sb_y + VE * S_IN, colour = INK, linewidth = 0.4) +
-  annotate("text", x = sb_x + 2.66, y = sb_y + 0.5 * VE * S_IN, label = sprintf("1,000 m of elevation, drawn x%d", VE), hjust = 0, vjust = 0.5, size = 1.9, family = FONT, colour = INK) +
+  geom_ribbon(data = rows, aes(x = x, ymin = base, ymax = y, group = order), fill = NIGHT, colour = NA) +
+  geom_path(data = rows, aes(x, y, group = order), colour = LINE, linewidth = 0.17, lineend = "round") +
+  ggrepel::geom_text_repel(data = pl, aes(x, y, label = lab), nudge_y = 0.32, size = 2.1, family = FONT, fontface = "bold", colour = WHITE, segment.colour = "#c9d6e2", segment.size = 0.2, min.segment.length = 0,
+                           box.padding = 0.12, point.padding = 0.02, seed = 4, bg.color = NIGHT, bg.r = 0.12, max.overlaps = Inf, direction = "both") +
+  geom_point(data = pl, aes(x, y), shape = 21, size = 1.5, fill = GLOW, colour = NIGHT, stroke = 0.3) +
+  ggrepel::geom_text_repel(data = feat, aes(x, y, label = lab), nudge_y = -0.14, size = 2.0, family = FONT, fontface = "italic", colour = alpha(WHITE, 0.92), segment.colour = alpha(WHITE, 0.6), segment.size = 0.2,
+                           min.segment.length = 0, seed = 2, bg.color = NIGHT, bg.r = 0.12) +
+  annotate("segment", x = sb_x, xend = sb_x + 100 * S_IN, y = sb_y, yend = sb_y, colour = WHITE, linewidth = 0.4) +
+  annotate("text", x = sb_x, y = sb_y - 0.02, label = "100 km (west-east and north-south)", hjust = 0, vjust = 1, size = 1.9, family = FONT, colour = WHITE) +
+  annotate("segment", x = sb_x + 2.6, xend = sb_x + 2.6, y = sb_y, yend = sb_y + VE * S_IN, colour = WHITE, linewidth = 0.4) +
+  annotate("text", x = sb_x + 2.66, y = sb_y + 0.5 * VE * S_IN, label = sprintf("1,000 m of elevation, drawn x%d", VE), hjust = 0, vjust = 0.5, size = 1.9, family = FONT, colour = WHITE) +
   coord_fixed(xlim = c(0, W_IN), ylim = c(-0.36, H_POSTER), expand = FALSE) +
-  theme_void() + theme(plot.background = element_rect(fill = PAPER, colour = NA), plot.margin = margin(0, 0, 0, 0))
+  theme_void() + theme(plot.background = element_rect(fill = NIGHT, colour = NA), plot.margin = margin(0, 0, 0, 0))
 
 # Chart A: what 70 lines throw away
 REC$hi <- REC$lines == N_PROF
 p_A <- ggplot(REC, aes(lines, rmse)) +
-  geom_line(colour = alpha(INK, 0.5), linewidth = 0.4) +
+  geom_line(colour = alpha(WHITE, 0.45), linewidth = 0.4) +
   geom_point(aes(colour = hi, size = hi)) +
   geom_text(aes(label = sprintf("%.0f m", rmse), colour = hi), vjust = -0.9, size = 2.0, family = FONT) +
-  scale_colour_manual(values = c(`TRUE` = PAL$warm, `FALSE` = INK), guide = "none") + scale_size_manual(values = c(`TRUE` = 2.6, `FALSE` = 1.6), guide = "none") +
+  scale_colour_manual(values = c(`TRUE` = AMBER, `FALSE` = WHITE), guide = "none") + scale_size_manual(values = c(`TRUE` = 2.6, `FALSE` = 1.6), guide = "none") +
   scale_x_log10(breaks = REC$lines, labels = sprintf("%d\n%.1f km", REC$lines, REC$spacing_km), expand = expansion(mult = c(0.06, 0.1))) +
   scale_y_continuous(limits = c(0, 520), breaks = c(0, 200, 400)) +
   labs(title = "What the lines throw away", subtitle = "RMS error of the surface rebuilt from n lines, against the DEM", x = NULL, y = NULL) +
   theme_minimal(base_family = FONT, base_size = 8) +
-  theme(text = element_text(colour = INK), panel.grid = element_blank(), panel.grid.major.y = element_line(colour = alpha(INK, 0.08), linewidth = 0.25), axis.text = element_text(colour = INK, size = 5.8),
-        plot.title = element_text(size = 7.8, face = "bold", colour = INK), plot.subtitle = element_text(size = 6.0, colour = alpha(INK, 0.7), margin = margin(b = 4)),
-        plot.background = element_rect(fill = PAPER, colour = NA), panel.background = element_rect(fill = PAPER, colour = NA), plot.margin = margin(2, 8, 2, 4))
+  theme(text = element_text(colour = WHITE), panel.grid = element_blank(), panel.grid.major.y = element_line(colour = alpha(WHITE, 0.1), linewidth = 0.25), axis.text = element_text(colour = WHITE, size = 5.8),
+        plot.title = element_text(size = 7.8, face = "bold", colour = WHITE), plot.subtitle = element_text(size = 6.0, colour = MUTED, margin = margin(b = 4)),
+        plot.background = element_rect(fill = NIGHT, colour = NA), panel.background = element_rect(fill = NIGHT, colour = NA), plot.margin = margin(2, 8, 2, 4))
 
 # Chart B: how well the nearest line sees each named summit
 PKo <- PK[order(PK$z), ]; PKo$name <- factor(PKo$name, levels = PKo$name)
 p_B <- ggplot(PKo) +
-  geom_segment(aes(x = line_z, xend = z, y = name, yend = name), colour = alpha(INK, 0.4), linewidth = 0.4) +
-  geom_point(aes(line_z, name), shape = 21, fill = PAPER, colour = INK, size = 1.6, stroke = 0.4) +
-  geom_point(aes(z, name), colour = INK, size = 1.6) +
-  geom_text(aes(x = 520, y = name, label = sprintf("%.1f km", line_km)), hjust = 0, size = 1.8, family = FONT, colour = alpha(INK, 0.65)) +
+  geom_segment(aes(x = line_z, xend = z, y = name, yend = name), colour = alpha(WHITE, 0.4), linewidth = 0.4) +
+  geom_point(aes(line_z, name), shape = 21, fill = NIGHT, colour = WHITE, size = 1.6, stroke = 0.4) +
+  geom_point(aes(z, name), colour = TEAL, size = 1.6) +
+  geom_text(aes(x = 520, y = name, label = sprintf("%.1f km", line_km)), hjust = 0, size = 1.8, family = FONT, colour = MUTED) +
   scale_x_continuous(limits = c(500, 4900), breaks = c(1000, 2000, 3000, 4000), labels = function(x) format(x, big.mark = ","), expand = expansion(mult = c(0, 0.02))) +
   labs(title = "How high the nearest line sees each summit", subtitle = "filled: summit (DEM); open: nearest profile; grey: its distance", x = NULL, y = NULL) +
   theme_minimal(base_family = FONT, base_size = 8) +
-  theme(text = element_text(colour = INK), panel.grid = element_blank(), panel.grid.major.x = element_line(colour = alpha(INK, 0.08), linewidth = 0.25), axis.text = element_text(colour = INK, size = 5.8),
-        plot.title = element_text(size = 7.8, face = "bold", colour = INK), plot.subtitle = element_text(size = 6.0, colour = alpha(INK, 0.7), margin = margin(b = 4)),
-        plot.background = element_rect(fill = PAPER, colour = NA), panel.background = element_rect(fill = PAPER, colour = NA), plot.margin = margin(2, 6, 2, 2))
+  theme(text = element_text(colour = WHITE), panel.grid = element_blank(), panel.grid.major.x = element_line(colour = alpha(WHITE, 0.1), linewidth = 0.25), axis.text = element_text(colour = WHITE, size = 5.8),
+        plot.title = element_text(size = 7.8, face = "bold", colour = WHITE), plot.subtitle = element_text(size = 6.0, colour = MUTED, margin = margin(b = 4)),
+        plot.background = element_rect(fill = NIGHT, colour = NA), panel.background = element_rect(fill = NIGHT, colour = NA), plot.margin = margin(2, 6, 2, 2))
 
 # ==============================================================================
 # 07. COMPOSE AND EXPORT
@@ -185,16 +186,16 @@ combined <- (p_poster / (p_A | p_B)) + plot_layout(heights = c(H_POSTER, 1.85)) 
                                            "Lines of constant UTM northing, not of latitude, so they tilt by up to about 1 degree from true east-west across the window."), 165), collapse = "\n"),
                       "\nMap and analysis: ", AUTHOR),
     theme = theme(
-      plot.background = element_rect(fill = PAPER, colour = NA),
-      plot.title    = element_text(family = FONT, face = "bold", size = 23, colour = INK, margin = margin(b = 4)),
-      plot.subtitle = element_text(family = FONT, size = 8.6, colour = alpha(INK, 0.85), lineheight = 1.15, margin = margin(b = 8)),
-      plot.caption  = element_text(family = FONT, size = 6.1, colour = alpha(INK, 0.7), hjust = 0, lineheight = 1.25),
+      plot.background = element_rect(fill = NIGHT, colour = NA),
+      plot.title    = element_text(family = FONT, face = "bold", size = 23, colour = WHITE, margin = margin(b = 4)),
+      plot.subtitle = element_text(family = FONT, size = 8.6, colour = alpha(WHITE, 0.85), lineheight = 1.15, margin = margin(b = 8)),
+      plot.caption  = element_text(family = FONT, size = 6.1, colour = alpha(WHITE, 0.7), hjust = 0, lineheight = 1.25),
       plot.margin   = margin(16, 14, 12, 14)))
 if (interactive()) print(combined)
-save_map(combined, DAY, "is_this_a_map", width = 8, height = 10, bg = PAPER)
+save_map(combined, DAY, "is_this_a_map", width = 8, height = 10, bg = NIGHT)
 
 # Instagram square (1080 x 1080 px): the map and a title only; captions are in outputs/Instagram_captions.docx
-save_insta(p_poster, DAY, THEME, bg = PAPER, fg = PAL$ink)
+save_insta(p_poster, DAY, THEME, bg = NIGHT, fg = "#f2f2ee")
 
 write_metadata(
   day = DAY, theme = THEME, title = "Seventy Lines Make the Alps",

@@ -10,3 +10,6 @@ data/processed/**
 *.Rhistory
 *.pdf
 Rplots.pdf
+
+# Original photo of the Day 30 drawing: carries GPS location metadata
+outputs/Day30.jpeg

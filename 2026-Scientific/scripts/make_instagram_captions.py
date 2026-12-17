@@ -80,13 +80,13 @@ add(8, "Utopia", "Five Squares for the Kingdom", "Insta-Day08-Utopia",
     "Annual energy only, no storage or grid; no protected-area or land-tenure screening; land use per MW is a US median.",
     "#SolarEnergy #SaudiArabia #renewables #energytransition #PVOUT", "Map of Saudi Arabia shaded orange by solar yield with five small teal squares labelled A to E marking modelled solar sites.")
 
-add(9, "Urban / rural", "Riyadh by Day: Not a Heat Island", "Insta-Day09-Urban_rural",
-    "You expect the city to be the hottest place. In a mid-morning satellite view of summer, Riyadh is not. The core measures 51.9 C and the desert 40 to 60 km out measures 54.3 C. Even inside 10 km, built-up land (52.2 C) is no hotter than bare desert (52.0 C).",
-    ["City core 51.9 C; ring 40-60 km away 54.3 C", "Within 10 km: built-up 52.2 C, bare desert 52.0 C", "Bare desert at 40-60 km: 54.4 C"],
-    "Colour = land-surface temperature (48 to 60 C). Green marks vegetation. Rings are 10, 20, 40 and 60 km from the centre.",
-    "Data: Landsat 8/9 Collection 2 surface temperature and reflectance; ESA WorldCover; OpenStreetMap. Map and analysis: Majed Turkistani.",
-    "One mid-morning overpass per scene, no night view; this is surface (skin) temperature, not air temperature.",
-    "#Riyadh #UrbanHeat #Landsat #SaudiArabia #remotesensing", "Circular heat map of Riyadh and 60 km of desert in oranges and reds, with green vegetation lines and distance rings from the city centre.")
+add(9, "Urban / rural", "Toronto by Day: A Heat Island", "Insta-Day09-Urban_rural",
+    "Drive out of Toronto on a summer day and the ground itself changes temperature. In midday Landsat images from four summers, land within 10 km of downtown averages 37.2 C, against 30.6 C at 40 to 60 km. The heat follows the surface, not the distance: built-up ground reads 39.0 C in the core and 38.0 C 40 to 60 km out, while cropland reads 30.4 C and tree cover 28.8 C.",
+    ["Land within 10 km 37.2 C; 40-60 km away 30.6 C (core warmer on 82% of the 55 transects that reach land at both ends)", "Built-up ground: 39.0 C in the core, 38.0 C at 40-60 km", "Cropland 30.4 C, grassland 30.8 C, tree cover 28.8 C (40-60 km)", "Lake Ontario is 39% of the disc and is not analysed"],
+    "Colour = land-surface temperature (26 to 44 C). Grey = no temperature value in the USGS product; pale blue = Lake Ontario. Rings are 10, 20, 40 and 60 km from the centre.",
+    "Data: Landsat 8/9 Collection 2 surface temperature and reflectance (USGS); ESA WorldCover; OpenStreetMap. Map and analysis: Majed Turkistani.",
+    "One midday overpass (median 12:03 EDT), summers 2021-2024; surface (skin) temperature, not air temperature, and no night view. 8% of the land has no temperature value (mostly the north-east); the 40-60 km ring holds towns such as Oshawa.",
+    "#Toronto #UrbanHeat #Landsat #UrbanHeatIsland #remotesensing", "Circular heat map of Toronto and 60 km around it: oranges and dark reds across the built-up city and its suburbs, paler yellows in the countryside, grey patches of missing data to the north-east and pale blue Lake Ontario filling the south and east.")
 
 add(10, "Prompting only", "A Warming Mediterranean, Documented", "Insta-Day10-Prompting_only",
     "Made by prompting alone, and kept honest by a trail of who decided what. Summer sea-surface temperature in the Mediterranean has risen 0.47 C per decade since 1982, from a basin mean of 24.8 C to 26.3 C. Almost nowhere is spared: 4,245 of 4,249 ocean cells show a statistically significant warming. The Gulf of Lion and the Ligurian Sea are warming fastest.",
@@ -214,7 +214,7 @@ add(25, "Is this a map?", "Seventy Lines Make the Alps", "Insta-Day25-Is_this_a_
     "Each line is the elevation along one west-east cut; higher ground lifts the line. Labels are summits (DEM heights).",
     "Data: Copernicus DEM GLO-30 (ESA / Airbus), AWS Open Data. Map and analysis: Majed Turkistani.",
     "A surface model averaged to 100-200 m lowers narrow summits; summit positions are approximate; the exaggeration is artistic.",
-    "#Alps #terrain #ridgeline #joyplot #generativeart", "Black lines stacked like a ridgeline plot showing the Alps as peaks, with labelled summits like Mont Blanc and the flat Po plain below.")
+    "#Alps #terrain #ridgeline #joyplot #generativeart", "Pale lines on a near-black background, stacked like a ridgeline plot, showing the Alps as peaks, with labelled summits like Mont Blanc and the flat Po plain below.")
 
 add(26, "Water", "Where the Aral Sea Went", "Insta-Day26-Water",
     "In 1960 the Aral Sea held about 68,000 km2 of water. This map reads that shoreline from the terrain (67,753 km2) and asks what became of it. Of the area that was permanent water in 1984-1999, 83% (33,366 km2) was land by 2000-2021, and only 9% is still permanent water. A sea the size of a small country, drawn here as a sheet of dried bed.",
@@ -249,12 +249,12 @@ add(29, "Raster", "Arctic Sea Ice in 25 km Pixels", "Insta-Day29-Raster",
     "#SeaIce #Arctic #ClimateChange #NSIDC #raster", "Four panels of the Arctic: white and blue ice in September 1979 and 2024, a change map in dark blue, and a 10 by 10 grid of numbers showing the change in each 25 km pixel.")
 
 add(30, "Pen & paper", "Hamilton: the escarpment drawn by hand", "Insta-Day30-Pen_and_paper",
-    "I end the series in Hamilton, the Waterfall Capital of the World, with a map drawn the way a field geologist would: contour lines, hachures down the face of the Niagara Escarpment, blue-pencil streams and a cross-section in the margin. The numbers back up the sketch: 45 of the 49 waterfalls on OpenStreetMap stand within 500 m of the escarpment face, ground that is only 13% of the land. Placing 49 points at random reaches 29% at most.",
-    ["49 waterfalls mapped in OpenStreetMap in the window; 45 (92%) within 500 m of the face, which covers 13% of the land", "On the section, the face climbs 76 m in 0.4 km; the plain below runs 74-123 m, the plateau above 199-241 m", "Tallest tagged fall: Lower Princess Falls, 39 m"],
-    "Contours every 20 m (heavier every 100 m); short strokes run down the steepest slopes (hachures); blue symbols are waterfalls; the red dashed line is the cross-section drawn below the map.",
-    "Data: Copernicus DEM GLO-30 (ESA / Airbus); OpenStreetMap contributors (ODbL). Map and analysis: Majed Turkistani.",
-    "A sketch, not a survey: every line is wobbled 10-20 m; the face is defined by my thresholds; OpenStreetMap waterfalls are volunteer-mapped and include small cascades.",
-    "#Hamilton #Ontario #waterfalls #NiagaraEscarpment #handdrawnmap", "A hand-drawn style map of Hamilton, Ontario with contour lines, short hachure strokes along the escarpment, blue streams and waterfall symbols, with a cross-section beneath.")
+    "I end the series in Hamilton, the Waterfall Capital of the World, with a map I drew by hand in pen and coloured pencil. The Niagara Escarpment runs through the city, splitting it into an upper plateau and a lower plain, and the waterfalls gather along it.",
+    ["Eight waterfalls numbered on the map", "The colour ramp runs from 80 m to 300 m", "The cross-section stretches heights 15 times"],
+    "Black lines follow the shape of the ground; short strokes mark steep slopes; blue lines are streams; the red dashed line is the cross-section drawn below the map.",
+    "Hand-drawn by Majed Turkistani. Reference data: Copernicus DEM GLO-30 (ESA / Airbus); OpenStreetMap contributors (ODbL).",
+    "A freehand sketch, not a survey: positions and shapes are approximate.",
+    "#Hamilton #Ontario #waterfalls #NiagaraEscarpment #handdrawnmap", "A map of Hamilton, Ontario drawn by hand in pen and coloured pencil, with the escarpment, blue streams, Lake Ontario, numbered waterfalls and a cross-section beneath.")
 
 # ------------------------------------------------------------------
 doc = Document()
